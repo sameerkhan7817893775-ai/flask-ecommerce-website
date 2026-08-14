@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My E-Commerce Store</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>🛒 My E-Commerce Store</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/cart">Cart 🛒</a>
+
+            {% if session.get('user') %}
+                <span>Welcome, {{ session['user'] }}</span>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+
+    <main>
+
+        <h2>Our Products</h2>
+
+        <div class="products">
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    📦
+                </div>
+
+                <h3>{{ product.name }}</h3>
+
+                <p>{{ product.description }}</p>
+
+                <h4>₹{{ product.price }}</h4>
+
+                <a class="button"
+                   href="/product/{{ product.id }}">
+                    View Product
+                </a>
+
+                <a class="button"
+                   href="/add-to-cart/{{ product.id }}">
+                    Add to Cart 🛒
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 My E-Commerce Store</p>
+    </footer>
+
+</body>
+</html>
